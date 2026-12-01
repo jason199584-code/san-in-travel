@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9d8b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="山陰自駕">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SAN-IN TRAVEL｜山陰自駕助手</title>
+<style>
+:root{--sand:#e9d8b8;--cream:#fffaf1;--paper:#fffdf8;--ink:#49392d;--muted:#806d59;--camel:#ae8354;--green:#45634e;--red:#a84f3e;--line:#e5d8c5;--shadow:0 8px 24px #5e472014}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}header{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:linear-gradient(145deg,#ead9b9,#d8bd94);position:sticky;top:0;z-index:5;border-bottom:1px solid #cdb48f}
+.brand{display:flex;justify-content:space-between;align-items:center}.brand small{letter-spacing:.12em;color:#745b40;font-size:10px}.brand h1{font-size:19px;margin:3px 0 0;font-weight:750}.dayline{font-size:12px;color:#725d47;margin-top:12px}
+main{max-width:680px;margin:auto;padding:14px 13px 28px}.hero{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero h2{font-size:20px;margin:4px 0}.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--muted)}.route{font-size:13px;color:var(--muted);line-height:1.6;margin-top:5px}
+.daytabs{display:flex;gap:7px;overflow:auto;margin-top:14px;padding-bottom:2px}.daytab{flex:1;min-width:52px;border:1px solid #d8c7ad;background:#f8efdf;color:#6e5943;border-radius:10px;padding:9px 4px;font-size:12px}.daytab.active{background:var(--green);color:white;border-color:var(--green)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:19px 3px 9px}.sectionhead h3{font-size:15px;margin:0}.muted{font-size:11px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;box-shadow:0 3px 12px #59452b0a}
+.cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.card h3{font-size:15px;margin:0 0 5px}.kind{white-space:nowrap;background:#f2e8d8;color:#806343;border-radius:20px;padding:4px 8px;font-size:10px}
+.meta{font-size:12px;color:var(--muted);line-height:1.65}.mapcode{font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:650;color:#5e4934}
+.actions{display:flex;gap:8px;margin-top:11px}.btn{border:0;border-radius:10px;padding:10px 11px;font-size:12px;font-weight:650;flex:1}.navbtn{background:var(--green);color:white}.copybtn{background:#efe3d0;color:#5c4936}.infobtn{background:#f7f1e7;color:#66533f;border:1px solid var(--line)}
+.notice{background:#f6e8dc;border:1px solid #e6c7b4;color:#824433;border-radius:13px;padding:12px;font-size:12px;line-height:1.6;margin:10px 0}
+.bottom{position:fixed;z-index:8;bottom:0;left:0;right:0;background:#fffaf1f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav{display:flex;max-width:680px;width:100%;gap:4px}.nav button{flex:1;border:0;background:transparent;color:#806d59;border-radius:10px;padding:7px 2px;font-size:10px}.nav button.active{background:#efe3d0;color:var(--ink);font-weight:700}.nav .ico{display:block;font-size:18px;margin-bottom:3px}
+.panel{display:none}.panel.active{display:block}
+.info{position:fixed;inset:0;background:#2c241db0;z-index:20;display:none;align-items:flex-end;justify-content:center}.info.show{display:flex}.sheet{width:min(100%,680px);max-height:86dvh;overflow:auto;background:var(--cream);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-size:19px;margin:8px 0}.close{border:0;background:#eee2d0;border-radius:50%;width:34px;height:34px;font-size:19px;color:var(--ink)}.sheet p{font-size:13px;line-height:1.8;color:#66533f;white-space:pre-line}
+.listrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.listrow strong{display:block}.listrow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.tag{font-size:10px;color:var(--red);font-weight:700}.smallbtn{border:0;background:#efe3d0;color:#5c4936;border-radius:8px;padding:8px 10px;font-size:11px;align-self:center}
+.field{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.field h3{font-size:14px;margin:0 0 7px}.field p{font-size:12px;line-height:1.7;margin:4px 0;color:var(--muted)}
+/* daily destination photo carousel */
+.hero-carousel{height:190px;margin:-15px -15px 14px;position:relative;overflow:hidden;background:#c8b18e;border-radius:18px 18px 0 0}
+.carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:15px 17px;color:#fff}
+.carousel-slide.active{opacity:1}.carousel-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.carousel-slide.photo-fallback{background:linear-gradient(135deg,#a88d68,#526653)}.carousel-slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#211a13a8)}
+.carousel-caption{position:relative;z-index:1;text-shadow:0 2px 8px #0009}.carousel-caption span{display:block;font-size:10px;letter-spacing:.14em;margin-bottom:4px;opacity:.9}.carousel-caption strong{font-size:18px;letter-spacing:.04em}
+.carousel-controls{position:absolute;z-index:2;bottom:12px;right:13px;display:flex;align-items:center;gap:6px}.carousel-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#ffffff80}.carousel-dot.active{width:19px;border-radius:8px;background:#fff}
+.carousel-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);border:1px solid #ffffff70;background:#201a1550;color:#fff;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1}.carousel-arrow.prev{left:10px}.carousel-arrow.next{right:10px}
+/* motion + travel imagery */
+.hero{overflow:hidden;position:relative;animation:riseIn .42s ease both}
+
+.hero-photo strong{font-size:18px;letter-spacing:.04em;text-shadow:0 2px 8px #0008}.hero-photo span{display:block;font-size:10px;letter-spacing:.12em;opacity:.9;margin-bottom:4px}
+.card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;animation:riseIn .35s ease both}
+.card:active{transform:scale(.985)}
+.daytab,.nav button,.btn,.smallbtn{transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.panel.active{animation:panelIn .28s ease both}
+.info.show .sheet{animation:sheetIn .3s cubic-bezier(.2,.75,.25,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheetIn{from{opacity:.7;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+footer{text-align:center;color:#907b61;font-size:10px;padding:18px}
+@media(min-width:600px){main{padding:20px}.daytabs{max-width:520px}.card{padding:16px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><small>SAN-IN · JAPAN ROAD TRIP</small><h1>山陰五日遊</h1></div><small>2026.12.07 — 12.11</small></div><div class="dayline" id="headerDay">DAY 01 · 米子／大山</div></header>
+<main>
+<section id="itinerary" class="panel active">
+ <div class="hero"><div class="hero-carousel" id="dayCarousel" aria-label="當日景點照片輪播"></div><div class="eyebrow">TODAY'S ROUTE</div><h2 id="dayTitle">米子機場 → 大山 → 皆生溫泉</h2><div class="route" id="dayRoute"></div><div class="daytabs" id="dayTabs"></div></div>
+ <div id="dayNotice"></div><div class="sectionhead"><h3>今日行程</h3><span class="muted">點擊介紹查看詳細資訊</span></div>
+ <div id="stops"></div>
+</section>
+<section id="map" class="panel">
+ <div class="hero"><div class="eyebrow">QUICK DESTINATIONS</div><h2>目的地快速查詢</h2><div class="route">查看各地點 Mapcode，並可直接開啟 Google Maps 導航。</div></div>
+ <div class="sectionhead"><h3>五日地點索引</h3></div><div id="allPlaces"></div>
+</section>
+<section id="car" class="panel">
+ <div class="hero"><div class="eyebrow">RENTAL CAR</div><h2>租車與還車</h2><div class="route">NISSAN Rent a Car · NOTE e-POWER</div></div>
+ <div class="notice"><b>還車前必要程序</b><br>先到機場前路口指定加油站加滿油，並取得滿油證明，才能還車。</div>
+ <div class="field"><h3>租車預約</h3><p>取車：12/07 13:30｜米子機場租車櫃檯</p><p>還車：12/11 15:30｜米子機場航廈旁（航空貨物停車場）</p><p>車型：NOTE e-POWER</p></div>
+ <div class="field"><h3>還車加油站</h3><p class="mapcode">109 614 050*80</p><div class="actions"><button class="btn navbtn" onclick="navigate('機場前路口加油站')">Google 導航</button></div></div>
+ <div class="field"><h3>還車地點</h3><p class="mapcode">109 584 685*68</p><div class="actions"><button class="btn navbtn" onclick="navigate('米子機場 航空貨物停車場')">Google 導航</button></div></div>
+ <div class="field"><h3>出發前攜帶</h3><p>台灣駕照、1 年內駕照譯本、行車紀錄器、手機架、12V 車用座充、手機充電線。</p></div>
+</section>
+<section id="essentials" class="panel">
+ <div class="hero"><div class="eyebrow">TRIP ESSENTIALS</div><h2>旅遊資料</h2><div class="route">重要資訊集中收納，重要資訊集中收納，避免在行程中翻找資料。</div></div>
+ <div class="field"><h3>去程航班｜12/07（一）</h3><p>IT724｜桃園 TPE T1 08:40 → 米子 YGJ 12:00</p></div>
+ <div class="field"><h3>回程航班｜12/11（五）</h3><p>IT725｜米子 YGJ 17:50 → 桃園 TPE T1 19:45</p></div>
+ <div class="field"><h3>住宿</h3><p><b>12/07｜Bayside Square Kaike Hotel</b><br>Mapcode：109 448 584*55<br>電話：+81 859 35 0001</p><p><b>12/09｜御宿 野乃松江</b><br>Mapcode：163 472 845*28<br>電話：+81 852 28 5489</p><p><b>12/10｜Izumo Hotel The Cliff</b><br>Mapcode：258 497 144*38<br>電話：+81 853 86 3300</p></div>
+ <div class="field"><h3>已預約餐廳</h3><p><b>12/08 12:00｜匠割烹</b><br>停車場 Mapcode：125 582 170*21</p><p><b>12/09 18:30｜ろんぢん 松江本店</b></p></div>
+</section>
+<footer>行程資訊整理版 · 照片需網路載入<br><details><summary>照片來源與授權</summary><div style="line-height:1.8;margin-top:6px">皆生海灘：<a href="https://commons.wikimedia.org/wiki/File:Kaike_onsen01n3200.jpg" target="_blank" rel="noopener">663highland／Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>／<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>）<br>高濱咖啡：<a href="https://takahama-cafe.com/pages/concept" target="_blank" rel="noopener">Takahama Café 官方網站</a><br>Izumo Hotel The Cliff：<a href="https://hotel-the-cliff.jp/access/" target="_blank" rel="noopener">飯店官方網站</a><br>稻佐之濱：<a href="https://commons.wikimedia.org/wiki/File:Bentenjima_on_Inasa_Beach.jpg" target="_blank" rel="noopener">Qurren／Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）<br>出雲大社星巴克：<a href="https://ameblo.jp/tabi-bbb/entry-12847609075.html" target="_blank" rel="noopener">tabi no kiroku</a></div></details></footer>
+</main>
+<nav class="bottom"><div class="nav">
+<button class="active" data-panel="itinerary"><span class="ico">▦</span>每日行程</button>
+<button data-panel="map"><span class="ico">⌖</span>目的地</button>
+<button data-panel="car"><span class="ico">▰</span>租車資訊</button>
+<button data-panel="essentials"><span class="ico">▤</span>旅遊資料</button>
+</div></nav>
+<div class="info" id="modal" onclick="if(event.target===this)closeInfo()"><div class="sheet"><div class="sheethead"><span class="eyebrow">PLACE INFORMATION</span><button class="close" onclick="closeInfo()">×</button></div><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+<script>
+const days=[
+{date:"12/07（一）",short:"米子／大山",title:"米子機場 → 大山 → 皆生溫泉",route:"取車後前往大山周邊散策，預計 17:00 入住飯店。",stops:[
+["米子機場租車","租車","", "NISSAN Rent a Car 國際線入境出口右手邊櫃檯，工作人員引導前往停車場。"],
+["植田正治攝影美術館","景點","252 487 469*28","清水模建築與周遭自然融合。建議留意館內鳥取沙丘攝影系列、大山倒影及禮帽窗景。"],
+["福岡堤","景點","252 487 429*07","以水面上的「顛倒大山」倒影聞名，天氣與能見度會影響觀賞效果。"],
+["大山火腿 Terrace The Daisen","餐飲","252 487 287*84","鳥取知名火腿製造商，可在貨櫃屋頂看大山、喝咖啡及品嚐德式香腸堡。"],
+["大山寺","景點","252 499 576*37","大山地區古佛寺，始建於奈良時代。現存阿彌陀堂歷史超過 700 年；附近有大山參道市場及 Montbell。"],
+["碧沙廣場皆生酒店","住宿","109 448 584*55","Bayside Square Kaike Hotel。地址：4 chome-21-1 Kaikeonsen, Yonago, Tottori 683-0001。電話：+81 859 35 0001。"]
+],notice:"丸八屋位於米子機場二樓美食街，推薦紅楚蟹拉麵及牛骨拉麵。景點取捨以當日時間、天候及體力為準。"},
+{date:"12/08（二）",short:"鳥取砂丘",title:"米子 → 白兔神社 → 鳥取砂丘 → 米子",route:"中午 12:00 已預約匠割烹；砂丘周邊可依時間選擇停留。",stops:[
+["白兔神社","景點","345 689 606*68","日本因幡白兔神話相關的戀愛聖地。大國主神指引白兔以河水及蒲草花粉療傷，白兔後來促成大國主神與八上姬姻緣。"],
+["匠割烹","已訂位 12:00","125 582 170*21","12/08 12:00 已訂位。推薦元祖和牛味噌涮涮鍋及和牛咖哩。"],
+["鳥取砂丘","景點","125 733 833*56","日本最大海岸砂丘。可登上「馬背」高丘遠眺海景；騎駱駝拍照或騎乘需收費。"],
+["高濱咖啡 Takahama Café","餐飲","","營業時間 10:00–16:00，推薦漢堡及咖啡；實際營業狀況出發前再確認。"],
+["Totto PURIN","甜點","","砂丘附近布丁店，附焦糖固化後敲碎的粉末。"],
+["砂之美術館","景點","","以砂雕為主題的美術館；每年初更新作品。"],
+
+["燒肉牛王","晚餐推薦","停車場：125 582 223*41","推薦三種牛舌拼盤。"]
+],notice:"匠割烹已訂位 12:00。鳥取砂丘周邊景點停留時間請依當日狀況調整。"},
+{date:"12/09（三）",short:"倉吉／松江",title:"米子 → 倉吉白壁土藏群 → 松江 → 宍道湖",route:"前往松江入住御宿 野乃，傍晚視天候安排宍道湖夕景。",stops:[
+["倉吉白壁土藏群","景點","停車場 1：189 654 160*34｜停車場 2：189 654 073*84","老街建築多建於江戶至明治時期，昔日作為釀酒廠、醬油窖及米倉。赤瓦一號館可採買鳥取限定伴手禮；赤瓦五號館久樂以石臼咖啡聞名。"],
+["御宿 野乃松江","住宿","163 472 845*28","地址：2 chome-35 Higashihonmachi, Matsue, Shimane 690-0842。電話：+81 852 28 5489。頂樓大浴場可眺望宍道湖，21:30–23:00 提供醬油拉麵。"],
+["嫁島夕日公園","景點","","宍道湖夕陽觀賞點之一。建議步行或搭計程車前往，避免飯店車位不足。夕景受天候影響。"],
+["松江堀川遊覽船","景點","","搭乘小船環繞松江城護城河，船上備有暖被桌及雨棚。"],
+["ろんぢん 松江本店","已訂位 18:30","","12/09 18:30 已訂位。推薦壽喜燒及涮涮鍋。"]
+],notice:"雨天備案：島根美術館、永旺購物中心、無印良品路邊店、島根縣物產觀光館。"},
+{date:"12/10（四）",short:"花鳥園／出雲",title:"御宿 野乃松江 → 松江花鳥園 → 宍道湖畔 → Izumo Hotel The Cliff",route:"依當日行程安排；花鳥園表演時間可作為當日時間錨點。",stops:[
+["松江花鳥園","景點","134 803 584*13","企鵝散步 10:30、14:00；貓頭鷹飛行 11:00、15:00；猛禽飛鳥秀 15:00。註記週五休園，出發前仍應確認最新公告。"],
+["珈琲館 湖北店","午餐推薦","163 498 053*72","坐落在宍道湖旁，復古紅磚建築配上無敵湖景！營業時間 09:00–16:30。"],
+["天皇蕎麥麵 羽根屋 本店","午餐推薦","134 391 318*27","接待歷代多位天皇的蕎麥麵店，招牌島根特色「三色割子」（三層小圓木盒裝的蕎麥麵）。營業時間 11:00–15:00。"],
+["石窯パン工房 森のくまさん（森林裡的小熊先生）出雲店","午餐推薦","258 748 543*01","以熊為主題的石窯烘焙坊，主打咖哩麵包、可頌與各式特色麵包。營業時間 07:00–18:00。"],
+["出雲そば処 神門","午餐推薦","258 777 803*06","提供日本三大蕎麥麵之一的島根特色吃法「三色割子」。營業時間 11:30–14:30。"],
+["HAMA-SUSHI","午餐推薦","134 450 014*23","PDF 列為午餐迴轉壽司備選地點。"],
+["壽司郎","午餐推薦","258 749 143*57","PDF 列為午餐迴轉壽司備選地點。"],
+["藏壽司","午餐推薦","258 719 633*43","PDF 列為午餐迴轉壽司備選地點。"],
+["Izumo Hotel The Cliff","住宿","258 497 144*38","地址：699-0901 Shimane, Izumo, Takicho Kumura, 1870 1F。電話：+81 853 86 3300。"]
+],notice:"松江花鳥園表演時間可作為當日時間錨點；週五休園，請留意本日為週四。"},
+{date:"12/11（五）",short:"出雲／返程",title:"Izumo Hotel The Cliff → 出雲大社 → 江島大橋 → 米子機場",route:"回程航班 17:50 起飛；租車 15:30 還車。請保留足夠返程及加油時間。",stops:[
+["出雲大社","景點","258 832 492*34","供奉大國主大神。參拜方式為二禮、四拍手、一禮；參拜路線包括勢溜鳥居、手水舍、拜殿與御本殿、素鵞社及神樂殿。"],
+["稻佐之濱","景點","258 830 629*76","可於稻佐之濱取砂，再至出雲大社素鵞社交換御砂，是當地重要傳統習俗。"],
+["坂根屋大社店","甜點","","推薦出雲神在餅／善哉。"],
+["蕎麥麵 田中屋","餐飲","","出雲蕎麥麵店，推薦三色割子蕎麥麵。"],
+["星巴克 出雲大社店","咖啡","","位於出雲大社勢溜大鳥居前。店內融合日式與西式設計，二樓可眺望出雲大社參道；勾玉意象的大型共享桌是店內特色。"],
+["江島大橋","景點","109 638 304*74","以特定角度看似陡峭雲霄飛車軌道而知名。提醒從出雲大社開車至少需 1 小時 15 分鐘（未計高速公路休息站），最遲下午 13:30 準備返程。"],
+["機場前路口加油站","還車必要","109 614 050*80","還車前必須加滿油並取得滿油證明。"],
+["米子機場還車","還車 15:30","109 584 685*68","米子機場航廈旁航空貨物停車場。回程 IT725：米子 17:50 → 桃園 19:45。"]
+],notice:"回程航班 17:50 起飛，租車 15:30 還車；請保留足夠返程及加油時間。"}
+];
+const dayPhotos=[
+[{name:"植田正治攝影美術館",file:"Shoji Ueda Museum of Photography04bs3200.jpg"},{name:"皆生海灘",url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kaike_onsen01n3200.jpg/1280px-Kaike_onsen01n3200.jpg"},{name:"大山景觀",file:"Shoji Ueda Museum of Photography01bs3200.jpg"},{name:"植田正治美術館與大山",file:"Shoji Ueda Museum of Photography02n4592.jpg"},{name:"大山山景",file:"Mt Daisen Full View.jpg"}],
+[{name:"白兔神社",file:"HakutoJinjya Haiden.jpg"},{name:"高濱咖啡 Takahama Café",url:"https://takahama-cafe.com/cdn/shop/t/2/assets/tc-concept-exterior.jpg?v=40099778240684273231792063487"},{name:"鳥取砂丘",file:"Tottori Sand Dunes.jpg"},{name:"砂丘與日本海",file:"Southern view from the top of Tottori Sand Dunes.jpg"},{name:"鳥取砂丘景觀",file:"Tottori Sand Dune.jpg"}],
+[{name:"倉吉白壁土藏群",file:"Kurayoshi, Shirakabe-dozo-gun.jpg"},{name:"松江堀川遊覽船",file:"Matsue Horikawa Pleasure Boat ac.jpg"},{name:"松江城護城河遊船",file:"Pleasure Boat on the Moat of Matsue Castle - Oct 21, 2012.jpg"},{name:"松江城",file:"Matsue castle10bs4592.jpg"},{name:"宍道湖夕景",file:"Lake-Shinji Yomegashima sunset.jpg"}],
+[{name:"松江花鳥園企鵝散步",file:"Swimming Spheniscus demersus Matsue Vogel Park.jpg"},{name:"松江花鳥園溫室",file:"Matsue Vogel Park - Center Greenhouse 1.jpg"},{name:"花鳥園水鳥池",file:"Matsue Vogel Park - Water Bird Pond 1.jpg"},{name:"Izumo Hotel The Cliff",url:"https://hotel-the-cliff.jp/images/access/main_01.jpg"}],
+[{name:"出雲大社",file:"Izumo-Taisha Hassokumon.jpg"},{name:"稻佐之濱",url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bentenjima_on_Inasa_Beach.jpg/1280px-Bentenjima_on_Inasa_Beach.jpg"},{name:"出雲大社星巴克",url:"https://stat.ameba.jp/user_images/20240408/21/tabi-bbb/a6/c6/j/o1080081015423337748.jpg"},{name:"弁天島與海岸",file:"Inasa no hama.jpg"},{name:"江島大橋",file:"Eshima oohashi 02 (13283847854).jpg"}]
+];
+let carouselIndex=0,carouselTimer=null;
+function renderCarousel(){const el=document.getElementById('dayCarousel');if(!el)return;const photos=dayPhotos[current]||dayPhotos[0];carouselIndex=0;el.innerHTML=photos.map((ph,i)=>{const src=ph.url||('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(ph.file));return `<div class="carousel-slide ${i===0?'active':''}"><img class="carousel-image" src="${esc(src)}" alt="${esc(ph.name)}" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');this.parentElement.dataset.photoError='true'"><div class="carousel-caption"><span>DAY 0${current+1} · SAN-IN ROAD TRIP</span><strong>${esc(ph.name)}</strong></div></div>`}).join('')+`<button class="carousel-arrow prev" aria-label="上一張" onclick="moveCarousel(-1)">‹</button><button class="carousel-arrow next" aria-label="下一張" onclick="moveCarousel(1)">›</button><div class="carousel-controls">${photos.map((_,i)=>`<button class="carousel-dot ${i===0?'active':''}" aria-label="第 ${i+1} 張照片" onclick="setCarousel(${i})"></button>`).join('')}</div>`;startCarousel();}
+function setCarousel(i){const slides=[...document.querySelectorAll('.carousel-slide')],dots=[...document.querySelectorAll('.carousel-dot')];if(!slides.length)return;carouselIndex=(i+slides.length)%slides.length;slides.forEach((x,n)=>x.classList.toggle('active',n===carouselIndex));dots.forEach((x,n)=>x.classList.toggle('active',n===carouselIndex));}
+function moveCarousel(step){setCarousel(carouselIndex+step);startCarousel();}
+function startCarousel(){clearInterval(carouselTimer);carouselTimer=setInterval(()=>setCarousel(carouselIndex+1),4800);}
+let current=0;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDays(){
+ document.getElementById('dayTabs').innerHTML=days.map((d,i)=>`<button class="daytab ${i===current?'active':''}" onclick="selectDay(${i})">DAY ${i+1}</button>`).join('');
+ const d=days[current];renderCarousel();document.getElementById('headerDay').textContent=`DAY 0${current+1} · ${d.short}`;
+ document.getElementById('dayTitle').textContent=d.title;document.getElementById('dayRoute').textContent=d.route;
+ document.getElementById('stops').innerHTML=d.stops.map((s,i)=>`<article class="card"><div class="cardtop"><div><h3>${esc(s[0])}</h3><div class="meta">${s[2]?`<span class="mapcode">${esc(s[2]).replaceAll('｜','　／　')}</span>`:''}</div></div><span class="kind">${esc(s[1])}</span></div><div class="actions">${s[0]!=='米子機場租車'?`<button class="btn navbtn" onclick="navigate('${esc(s[0])}')">⌖ Google 導航</button>`:''}<button class="btn infobtn" onclick="showInfo(${current},${i})">介紹</button></div></article>`).join('');
+ document.getElementById('dayNotice').innerHTML=`<div class="notice">${esc(d.notice)}</div>`;
+}
+function selectDay(i){current=i;renderDays();window.scrollTo({top:0,behavior:'smooth'})}
+function showInfo(di,si){const s=days[di].stops[si];document.getElementById('modalTitle').textContent=s[0];document.getElementById('modalBody').innerHTML=`<div class="meta">${esc(s[1])}</div><p>${esc(s[3])}</p>${s[2]?`<div class="actions"><button class="btn navbtn" onclick="navigate('${esc(s[0])}')">Google 導航</button></div>`:''}`;document.getElementById('modal').classList.add('show')}
+function closeInfo(){document.getElementById('modal').classList.remove('show')}
+const directMapLinks={'倉吉白壁土藏群':'https://maps.app.goo.gl/n1pziNRBoBLzo7tEA','HAMA-SUSHI':'https://maps.app.goo.gl/n8QSRzzhJ86k5zL1A','壽司郎':'https://maps.app.goo.gl/hwf3p8TLjFDVrs329','藏壽司':'https://maps.app.goo.gl/ZyHMQXGaSsR5sXZU9','機場前路口加油站':'https://maps.app.goo.gl/BszdzTVopF6QZ33X6','米子機場還車':'https://maps.app.goo.gl/YxKHQj4EYZfTKFCk6','米子機場 航空貨物停車場':'https://maps.app.goo.gl/YxKHQj4EYZfTKFCk6'};
+function navigate(name){const url=directMapLinks[name]||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' Japan'));window.open(url,'_blank','noopener')}
+async function copy(value){try{await navigator.clipboard.writeText(value);alert('已複製：'+value)}catch(e){prompt('請手動複製 Mapcode',value)}}
+function renderAll(){document.getElementById('allPlaces').innerHTML=days.map((d,di)=>`<div class="sectionhead"><h3>DAY ${di+1} · ${esc(d.date)}</h3><span class="muted">${esc(d.short)}</span></div>`+d.stops.map((s,si)=>`<div class="listrow"><div><strong>${esc(s[0])}</strong><small>${s[2]?'MC：'+esc(s[2]):esc(s[1])}</small></div><button class="smallbtn" onclick="selectDay(${di});showInfo(${di},${si});document.querySelector('[data-panel=itinerary]').click()">查看</button></div>`).join('')).join('')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));window.scrollTo(0,0)}));
+renderDays();renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

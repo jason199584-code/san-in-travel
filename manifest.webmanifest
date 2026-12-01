@@ -1,0 +1,9 @@
+{
+  "name": "SAN-IN TRAVEL｜山陰自駕助手",
+  "short_name": "山陰自駕",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9d8b8",
+  "theme_color": "#e9d8b8",
+  "lang": "zh-Hant"
+}
